@@ -155,7 +155,12 @@ export async function initDb(): Promise<void> {
     sql = neon(url)
     await sql`SELECT 1`
     const here = dirname(fileURLToPath(import.meta.url))
-    const schema = readFileSync(join(here, '..', 'db', 'schema.sql'), 'utf8')
+    let schema = ''
+    try {
+      schema = readFileSync(join(here, '..', 'db', 'schema.sql'), 'utf8')
+    } catch {
+      console.warn('[EaseTask] db/schema.sql absent de ce runtime — schéma supposé en place.')
+    }
     const statements = schema
       .split(';')
       .map((statement) => statement.replace(/--.*$/gm, '').trim())

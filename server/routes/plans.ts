@@ -1,9 +1,9 @@
 import { Router } from 'express'
-import { computePlan, getCrop, type PlanInput } from '../catalog'
-import { buildPlanCsv, csvFileName } from '../csv'
-import { buildPlanPdf, pdfFileName } from '../pdf'
-import { store, type PlanRow } from '../store'
-import type { AuthedRequest } from '../auth'
+import { computePlan, getCrop, type PlanInput } from '../catalog.js'
+import { buildPlanCsv, csvFileName } from '../csv.js'
+import { buildPlanPdf, pdfFileName } from '../pdf.js'
+import { store, type PlanRow } from '../store.js'
+import type { AuthedRequest } from '../auth.js'
 
 const router = Router()
 

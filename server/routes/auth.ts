@@ -1,12 +1,12 @@
 import { Router } from 'express'
 import bcrypt from 'bcryptjs'
-import { store, dbMode } from '../store'
+import { store, dbMode } from '../store.js'
 import {
   clearSessionCookie,
   setSessionCookie,
   signSession,
   type AuthedRequest,
-} from '../auth'
+} from '../auth.js'
 
 const router = Router()
 

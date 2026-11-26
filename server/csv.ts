@@ -1,4 +1,4 @@
-import type { ComputedPlan } from './catalog'
+import type { ComputedPlan } from './catalog.js'
 
 const escapeCell = (value: string | number) => {
   const text = String(value).replace(/"/g, '""')

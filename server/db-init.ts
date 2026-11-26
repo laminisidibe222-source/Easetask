@@ -1,5 +1,5 @@
 import 'dotenv/config'
-import { dbMode, initDb } from './store'
+import { dbMode, initDb } from './store.js'
 
 async function main() {
   await initDb()

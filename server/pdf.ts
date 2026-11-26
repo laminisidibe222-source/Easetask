@@ -1,5 +1,5 @@
 import PDFDocument from 'pdfkit'
-import type { ComputedPlan, PlanInput } from './catalog'
+import type { ComputedPlan, PlanInput } from './catalog.js'
 
 const COLORS = {
   brand: '#00A676',

@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken'
 import type { NextFunction, Request, Response } from 'express'
-import { store } from './store'
+import { store } from './store.js'
 
 export const COOKIE_NAME = 'easetask_session'
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000
