@@ -1,4 +1,5 @@
 import { useCallback, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { CropThumb } from '../CropThumb'
 
 type Crop = { key: string; label: string; cycleDays?: number }
@@ -39,9 +40,10 @@ export function PlantGallery({ crops }: { crops: Crop[] }) {
         {crops.map((crop, index) => {
           const depth = [0, 34, 18, 46, 10, 28, 40, 16, 52, 22, 36, 8][index % 12]
           return (
-            <div
+            <Link
               key={crop.key}
-              className="gallery-card group relative"
+              to={`/cultures/${crop.key}`}
+              className="gallery-card group relative block"
               style={
                 {
                   '--z': `${depth}px`,
@@ -65,7 +67,7 @@ export function PlantGallery({ crops }: { crops: Crop[] }) {
                   )}
                 </div>
               </div>
-            </div>
+            </Link>
           )
         })}
       </div>

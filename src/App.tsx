@@ -7,6 +7,7 @@ import { Dashboard } from './pages/Dashboard'
 import { NewPlan } from './pages/NewPlan'
 import { PlanDetail } from './pages/PlanDetail'
 import { NotFound } from './pages/NotFound'
+import { CulturePage } from './pages/CulturePage'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { GuestRoute } from './components/AuthGates'
 
@@ -144,6 +145,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/cultures/:key" element={<CulturePage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

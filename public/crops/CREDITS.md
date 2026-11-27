@@ -5,6 +5,7 @@ Merci de conserver ce fichier si les images sont réutilisées.
 
 | Culture | Fichier | Licence | Auteur |
 | --- | --- | --- | --- |
+| mais | [Maize(Corn).jpg](https://commons.wikimedia.org/wiki/File:Maize(Corn).jpg) | Wikimedia Commons | voir le fichier source |
 | patatedouce | [Sweet Potato Harvest (37442144660).jpg](https://commons.wikimedia.org/wiki/File:Sweet_Potato_Harvest_(37442144660).jpg) | CC BY-SA 2.0 | EDAWG117.JP |
 | igname | [Tubers of Yam on Display After Harvest.jpg](https://commons.wikimedia.org/wiki/File:Tubers_of_Yam_on_Display_After_Harvest.jpg) | CC BY-SA 4.0 | Airypedia |
 | sesame | [Schirmer Farms - Sesame Harvest (20201031-NRCS-LSC-0082).jpg](https://commons.wikimedia.org/wiki/File:Schirmer_Farms_-_Sesame_Harvest_(20201031-NRCS-LSC-0082).jpg) | Public domain | USDAgov |
