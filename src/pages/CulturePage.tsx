@@ -20,6 +20,7 @@ import { api } from '../lib/api'
 import { fmtDate, money, num } from '../lib/format'
 import type { CropInfo } from '../lib/types'
 import { computePlan } from '../../server/catalog'
+import { GUIDES } from '../content/guides'
 
 const SITE = 'https://easetask.vercel.app'
 
@@ -249,9 +250,15 @@ export function CulturePage() {
                   <Link to="/inscription" className="btn-primary">
                     Générer mon dossier <ArrowRight className="size-4" />
                   </Link>
-                  <Link to="/#fonctionnement" className="btn-ghost">
-                    Voir comment ça marche
-                  </Link>
+                  {GUIDES.some((item) => item.key === crop.key) ? (
+                    <Link to={`/guides/${crop.key}`} className="btn-ghost">
+                      Lire le guide de culture <ArrowRight className="size-4" />
+                    </Link>
+                  ) : (
+                    <Link to="/#fonctionnement" className="btn-ghost">
+                      Voir comment ça marche
+                    </Link>
+                  )}
                 </div>
               </div>
               <div className="overflow-hidden rounded-[1.75rem] border border-sand-200 bg-white shadow-[0_20px_50px_-40px_rgba(10,15,28,0.6)]">

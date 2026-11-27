@@ -8,6 +8,8 @@ import { NewPlan } from './pages/NewPlan'
 import { PlanDetail } from './pages/PlanDetail'
 import { NotFound } from './pages/NotFound'
 import { CulturePage } from './pages/CulturePage'
+import { CropGuide } from './pages/CropGuide'
+import { GuidesIndex } from './pages/GuidesIndex'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { GuestRoute } from './components/AuthGates'
 
@@ -146,6 +148,8 @@ export default function App() {
           }
         />
         <Route path="/cultures/:key" element={<CulturePage />} />
+        <Route path="/guides" element={<GuidesIndex />} />
+        <Route path="/guides/:key" element={<CropGuide />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

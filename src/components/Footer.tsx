@@ -42,6 +42,11 @@ export function Footer() {
                 Cultures couvertes
               </Link>
             </li>
+            <li>
+              <Link to="/guides" className="hover:text-brand-700">
+                Guides de culture
+              </Link>
+            </li>
           </ul>
         </div>
         )}
