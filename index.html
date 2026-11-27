@@ -5,27 +5,112 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0e3a31" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>EaseTask — dossier de récolte, budget et calendrier pour les cultures d'Afrique de l'Ouest</title>
     <meta
       name="description"
-      content="EaseTask — planifiez votre récolte et générez automatiquement le dossier complet : calendrier, intrants, main-d'œuvre, budget et checklist."
+      content="EaseTask génère le dossier complet d'une parcelle agricole : calendrier cultural, intrants, main-d'œuvre, budget en FCFA, marge estimée, PDF et CSV. 20 cultures, pensé pour l'Afrique de l'Ouest."
     />
+    <link rel="canonical" href="https://easetask.vercel.app/" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="EaseTask — Le dossier de récolte, généré pour vous" />
+    <meta property="og:site_name" content="EaseTask" />
+    <meta property="og:url" content="https://easetask.vercel.app/" />
+    <meta property="og:locale" content="fr_SN" />
+    <meta property="og:title" content="EaseTask — le dossier de récolte, généré pour vous" />
     <meta
       property="og:description"
-      content="Décrivez votre parcelle, EaseTask calcule le calendrier, les besoins, le budget et génère un dossier PDF prêt à présenter."
+      content="Décrivez votre parcelle : EaseTask calcule le calendrier, les besoins, le budget en FCFA et génère un dossier PDF prêt à présenter à votre coopérative."
     />
-    <meta property="og:locale" content="fr_SN" />
+    <meta property="og:image" content="https://easetask.vercel.app/og-easetask.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EaseTask — le dossier de récolte, généré pour vous" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EaseTask — le dossier de récolte, généré pour vous" />
+    <meta
+      name="twitter:description"
+      content="Calendrier cultural, intrants, main-d'œuvre, budget FCFA et marge estimée, en un dossier PDF prêt à présenter."
+    />
+    <meta name="twitter:image" content="https://easetask.vercel.app/og-easetask.jpg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>EaseTask — Le dossier de récolte, généré pour vous</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://easetask.vercel.app/#organization",
+            "name": "EaseTask",
+            "url": "https://easetask.vercel.app/",
+            "logo": "https://easetask.vercel.app/favicon.svg",
+            "description": "EaseTask génère le dossier de récolte complet d'une parcelle agricole : calendrier, intrants, main-d'œuvre, budget et marge.",
+            "areaServed": ["SN", "ML", "BF", "CI", "GN", "BJ", "TG", "NE"],
+            "knowsLanguage": "fr"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://easetask.vercel.app/#website",
+            "url": "https://easetask.vercel.app/",
+            "name": "EaseTask",
+            "inLanguage": "fr",
+            "publisher": { "@id": "https://easetask.vercel.app/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "EaseTask",
+            "url": "https://easetask.vercel.app/",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Gestion agricole",
+            "operatingSystem": "Web",
+            "inLanguage": "fr",
+            "description": "Planifiez une culture, calculez les intrants, la main-d'œuvre, le budget en FCFA et la marge, puis téléchargez le dossier en PDF ou CSV.",
+            "featureList": [
+              "Calendrier cultural daté",
+              "Besoins en semences, engrais et matériel",
+              "Budget et marge en FCFA",
+              "Dossier PDF et CSV",
+              "20 cultures d'Afrique de l'Ouest"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "XOF",
+              "description": "Premier dossier gratuit, sans carte bancaire."
+            },
+            "publisher": { "@id": "https://easetask.vercel.app/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 46rem; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; color: #0e3a31; line-height: 1.6">
+        <h1>EaseTask — le dossier de récolte, généré pour vous</h1>
+        <p>
+          EaseTask est un outil de gestion agricole pensé pour l'Afrique de l'Ouest. Décrivez votre
+          parcelle et une culture parmi 20 (maïs, mil, sorgho, arachide, riz, niébé, oignon, tomate,
+          manioc, pastèque, piment, gombo, patate douce, igname, sésame, soja, chou, aubergine, bissap,
+          pomme de terre) : EaseTask calcule le calendrier cultural daté, les besoins en semences,
+          engrais et matériel, la main-d'œuvre, le budget en FCFA, la marge estimée, puis génère un
+          dossier PDF et CSV prêt à présenter à votre coopérative.
+        </p>
+        <p>
+          JavaScript est nécessaire pour utiliser l'application.
+          <a href="https://easetask.vercel.app/inscription">Créer un compte</a> ·
+          <a href="https://easetask.vercel.app/connexion">Se connecter</a>
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

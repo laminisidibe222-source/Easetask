@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /api
+
+# Pas de contenu privé indexé : les dossiers vivent derrière /app.
+Sitemap: https://easetask.vercel.app/sitemap.xml

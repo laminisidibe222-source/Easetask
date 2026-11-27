@@ -27,10 +27,74 @@ function ScrollToTop() {
   return null
 }
 
+const SITE = 'https://easetask.vercel.app'
+const TITLES: Record<string, { title: string; description: string }> = {
+  '/': {
+    title: "EaseTask — dossier de récolte, budget et calendrier pour les cultures d'Afrique de l'Ouest",
+    description:
+      "EaseTask génère le dossier complet d'une parcelle : calendrier cultural, intrants, main-d'œuvre, budget en FCFA, marge estimée, PDF et CSV. 20 cultures, pensé pour l'Afrique de l'Ouest.",
+  },
+  '/connexion': {
+    title: 'Connexion — EaseTask',
+    description: 'Accédez à vos dossiers de récolte, budgets et calendriers culturaux EaseTask.',
+  },
+  '/inscription': {
+    title: 'Créer un compte gratuit — EaseTask',
+    description:
+      "Créez votre compte EaseTask et générez votre premier dossier de recolte gratuitement : calendrier, intrants, budget FCFA et marge.",
+  },
+}
+
+/** Keeps the document title, description, canonical and robots tag in step with the route. */
+function PageMeta() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const isPrivate = pathname.startsWith('/app')
+    const meta = TITLES[pathname] ?? TITLES['/']
+
+    document.title = isPrivate ? 'EaseTask — mon espace' : meta.title
+
+    const setTag = (selector: string, attrs: Record<string, string>) => {
+      let el = document.head.querySelector<HTMLMetaElement | HTMLLinkElement>(selector)
+      if (!el) {
+        el = document.createElement(selector.startsWith('link') ? 'link' : 'meta')
+        document.head.appendChild(el)
+      }
+      Object.entries(attrs).forEach(([key, value]) => el!.setAttribute(key, value))
+    }
+
+    setTag('meta[name="robots"]', {
+      name: 'robots',
+      content: isPrivate ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
+    })
+    setTag('meta[name="description"]', {
+      name: 'description',
+      content: isPrivate ? 'Espace personnel EaseTask.' : meta.description,
+    })
+    setTag('link[rel="canonical"]', {
+      rel: 'canonical',
+      href: isPrivate ? `${SITE}/` : `${SITE}${pathname === '/' ? '/' : pathname}`,
+    })
+    setTag('meta[property="og:title"]', { property: 'og:title', content: isPrivate ? 'EaseTask' : meta.title })
+    setTag('meta[property="og:description"]', {
+      property: 'og:description',
+      content: isPrivate ? 'EaseTask' : meta.description,
+    })
+    setTag('meta[property="og:url"]', {
+      property: 'og:url',
+      content: `${SITE}${pathname === '/' ? '/' : pathname}`,
+    })
+  }, [pathname])
+
+  return null
+}
+
 export default function App() {
   return (
     <>
       <ScrollToTop />
+      <PageMeta />
       <Routes>
         <Route
           path="/"
