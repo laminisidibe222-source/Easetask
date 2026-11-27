@@ -443,4 +443,424 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    key: 'tomate',
+    title: 'Tomate',
+    headline: 'Guide de culture de la tomate en contre-saison',
+    intro:
+      'La tomate est la culture maraîchère la plus demandée des marchés ouest-africains, et la plus exposée aux maladies. Ce guide couvre pépinière, tuteurage, fertilisation calcique et protection sanitaire, avec le budget d’un hectare calculé par EaseTask.',
+    readMinutes: 7,
+    sections: [
+      {
+        id: 'sol',
+        title: 'Sol, parcelle et rotation',
+        body:
+          'La tomate veut un sol profond, meuble, bien drainé, avec un pH de 6 à 6,8. Elle déteste l’eau stagnante, qui fait flétrir les plants en quelques jours. Respectez une rotation de trois ans minimum : une parcelle qui a porté tomate, piment ou aubergine garde les mêmes maladies du sol.',
+        bullets: [
+          'Évitez les bas-fonds et les sols argileux compacts : les racines ont besoin d’air.',
+          'Fumier bien décomposé (10–15 t/ha) deux à trois semaines avant repiquage.',
+          'Planches surélevées en saison des pluies, planches plates en contre-saison.',
+          'Prévoyez la proximité d’un point d’eau : la tomate s’irrigue tous les deux jours.',
+        ],
+      },
+      {
+        id: 'semis',
+        title: 'Pépinière, repiquage et tuteurage',
+        body:
+          'Semez en pépinière sur planche fine et arrosez deux fois par jour. Repiquez des plants de 25 à 30 jours, à 4–5 feuilles : plus vieux, ils fleurissent avant d’avoir fait leurs racines et le rendement s’effondre.',
+        bullets: [
+          'Écartement 80 cm entre lignes × 40 cm sur la ligne, un plant par poquet.',
+          'Dose de semence : {{seed}} kg/ha, pépinière comprise.',
+          'Tuteurez dans les 10 jours après repiquage : un plant couché attrape le mildiou et casse au vent.',
+          'Paillez le sol : moins d’évaporation, moins de mauvaises herbes, fruits propres.',
+        ],
+      },
+      {
+        id: 'fertilisation',
+        title: 'Fertilisation et nécrose apicale',
+        body:
+          'La tomate est exigeante : elle a besoin d’azote pour la végétation, de potassium pour les fruits et de calcium pour éviter la nécrose apicale, ce fond noir sur les fruits qui ruine la vente.',
+        bullets: [
+          'Fond : {{npk}} kg de NPK par hectare, incorporé avant repiquage.',
+          'Couverture : {{urea}} kg d’urée par hectare, en 2 ou 3 apports jusqu’à la floraison.',
+          'Apportez du calcium (chaux ou nitrate de calcium) si la nécrose apicale apparaît.',
+          'Irriguez régulièrement : les à-coups d’eau provoquent l’éclatement des fruits.',
+        ],
+      },
+      {
+        id: 'entretien',
+        title: 'Taille, mildiou et virus',
+        body:
+          'La taille des gourmands et une bonne aération font plus contre le mildiou que n’importe quel traitement curatif. Surveillez aussi les aleurodes, vecteurs du virus des feuilles enroulées.',
+        bullets: [
+          'Supprimez les gourmands chaque semaine et les feuilles basses qui touchent le sol.',
+          'Mildiou : taches huileuses puis duvet blanc ; traitez préventivement en saison humide.',
+          'Virus (feuilles enroulées, plantes rabougries) : arrachez et brûlez les plants atteints, traitez contre les aleurodes.',
+          'Ne travaillez pas dans la parcelle quand le feuillage est mouillé : vous dispersez les spores.',
+        ],
+      },
+      {
+        id: 'recolte',
+        title: 'Récolte et conditionnement',
+        body:
+          'Récoltez tous les 2 à 3 jours, à maturité commerciale (fruit rouge ou tournant selon le marché). Un fruit trop mûr sur le plant bloque la suite de la production.',
+        bullets: [
+          'Cueillez tôt le matin, quand la pulpe est ferme et la température basse.',
+          'Utilisez des caisses propres, une seule couche : un sac de tomates écrasées ne se vend pas.',
+          'Triez à la récolte : les fruits fendus partent d’abord vers la transformation ou sont écartés.',
+          'Nettoyez les caisses entre deux marchés : elles transportent les pourritures.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Quand planter la tomate en contre-saison ?',
+        a: 'Semez en pépinière en septembre-octobre et repiquez à 25–30 jours, pour récolter de décembre à mars, période où les prix sont les plus élevés.',
+      },
+      {
+        q: 'Pourquoi mes tomates ont un fond noir ?',
+        a: 'C’est la nécrose apicale, due à un manque de calcium dans le fruit, souvent causé par une irrigation irrégulière. Régularisez l’arrosage et apportez du calcium.',
+      },
+      {
+        q: 'Quel rendement pour la tomate à l’hectare ?',
+        a: 'Le rendement de référence EaseTask est de 30 t/ha, avec tuteurage, taille des gourmands et protection sanitaire régulière.',
+      },
+    ],
+  },
+  {
+    key: 'niebe',
+    title: 'Niébé',
+    headline: 'Guide de culture du niébé',
+    intro:
+      'Le niébé est la légumineuse la plus vendue du Sahel : cycle court, bonne valeur marchande et sol enrichi en azote pour la culture suivante. Le combat se joue sur les insectes, au champ puis au stockage.',
+    readMinutes: 5,
+    sections: [
+      {
+        id: 'sol',
+        title: 'Parcelle et place dans la rotation',
+        body:
+          'Le niébé tolère les sols pauvres, sableux à limoneux, avec un pH de 5,5 à 7. Il ne pardonne pas l’engorgement : dans un bas-fond, les racines pourrissent et les gousses avortent.',
+        bullets: [
+          'Placez-le en tête ou en fin de rotation : il restitue de l’azote à la céréale suivante.',
+          'Évitez deux niébés de suite sur la même parcelle : les nématodes et les bruches s’accumulent.',
+          'Sur sol très acide, un apport de chaux améliore la nodulation.',
+          'Choisissez une variété à cycle court (75 j) si la fin de saison est incertaine.',
+        ],
+      },
+      {
+        id: 'semis',
+        title: 'Semis et densité',
+        body:
+          'Semez dès 20 mm de pluie utile pour que la floraison ne tombe pas dans une pause sèche. Une levée régulière vaut mieux qu’un semis dense : le niébé talle peu mais ramifie beaucoup.',
+        bullets: [
+          'Écartement 40 cm entre lignes × 20 cm sur la ligne, 2 grains par poquet.',
+          'Dose de semence : {{seed}} kg/ha.',
+          'Profondeur 3–4 cm sur sol humide, plus profond la graine s’épuise.',
+          'En culture associée avec le mil, semez le niébé entre les lignes et non dans le poquet.',
+        ],
+      },
+      {
+        id: 'fertilisation',
+        title: 'Fertilisation : phosphore avant tout',
+        body:
+          'Le niébé fixe son azote : l’urée est inutile et favorise les mauvaises herbes. Ce qui manque le plus souvent, c’est le phosphore au démarrage.',
+        bullets: [
+          'Fond : {{npk}} kg de NPK par hectare, en bande au semis.',
+          'Pas d’urée : un excès d’azote fait pousser les feuilles et réduit le nombre de gousses.',
+          'Une inoculation de la semence avec des rhizobiums aide sur les parcelles neuves.',
+          'Un peu de fumier sur les sols sableux améliore la rétention d’eau et le calibre des grains.',
+        ],
+      },
+      {
+        id: 'entretien',
+        title: 'Punaise mordante, foreur et bruches',
+        body:
+          'Trois ravageurs décident de la récolte : la punaise mordante et le foreur des gousses au champ, les bruches au stockage. Une surveillance à la floraison vaut tous les traitements tardifs.',
+        bullets: [
+          'Punaise mordante : elle pique les jeunes gousses, les grains se dessèchent ; traitez dès la formation des gousses.',
+          'Foreur des gousses (chenille dans la gousse) : surveillez les fleurs et traitez en fin de journée.',
+          'Pucerons et viroses : arrachez les plants rabougris pour ne pas contaminer la parcelle.',
+          'Bruches : stockez en sacs hermétiques (PICS) ou ajoutez de l’huile végétale, c’est ce qui sauve le prix de vente.',
+        ],
+      },
+      {
+        id: 'recolte',
+        title: 'Récolte et battage',
+        body:
+          'Récoltez quand les gousses jaunissent et deviennent cassantes, avant qu’elles n’éclatent au champ. Un battage tardif perd 20 % du grain à terre.',
+        bullets: [
+          'Arrachez les plants entiers ou coupez à la base, en bottes, à sécher à l’ombre.',
+          'Battez sur bâche propre, puis vannez : les grains propres se conservent mieux.',
+          'Séchez jusqu’à 12 % d’humidité avant stockage hermétique.',
+          'Gardez une partie de la récolte en semence, traitée et stockée à part.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Quand semer le niébé ?',
+        a: 'Dès 20 mm de pluie utile, en juillet-août pour un cycle de 75 jours qui termine avant la fin des pluies.',
+      },
+      {
+        q: 'Pourquoi mes gousses de niébé sont vides ou piquées ?',
+        a: 'C’est le plus souvent la punaise mordante ou le foreur des gousses. Une surveillance à la floraison et un traitement ciblé limitent les pertes.',
+      },
+      {
+        q: 'Comment conserver le niébé sans bruches ?',
+        a: 'Séchez à 12 % d’humidité, puis stockez en sacs hermétiques (PICS) ou avec un film d’huile végétale. Les sacs au sol ou ouverts sont envahis en quelques semaines.',
+      },
+    ],
+  },
+  {
+    key: 'patatedouce',
+    title: 'Patate douce',
+    headline: 'Guide de culture de la patate douce',
+    intro:
+      'La patate douce pousse sur les sols les plus pauvres et nourrit une famille avec peu d’intrants. Le rendement dépend presque uniquement de la qualité des boutures, du buttage et de la lutte contre le charançon.',
+    readMinutes: 5,
+    sections: [
+      {
+        id: 'sol',
+        title: 'Sol et préparation',
+        body:
+          'La patate douce préfère un sol léger, meuble et bien drainé, avec un pH de 5,5 à 6,5. Un sol lourd ou engorgé donne des racines courtes et difformes, invendables.',
+        bullets: [
+          'Labourez 20–25 cm et brisez les mottes : les racines tubérisent dans un sol fin.',
+          'Formez des buttes de 25–30 cm espacées de 80 à 100 cm.',
+          'Évitez une parcelle qui vient de patate douce : le charançon et les nématodes y restent.',
+          'Un apport de fumier composté améliore fortement le calibre sur sol sableux.',
+        ],
+      },
+      {
+        id: 'semis',
+        title: 'Plantation des boutures',
+        body:
+          'La patate douce ne se sème pas : on plante des boutures de 25 à 30 cm, prélevées sur des plants sains et vigoureux. Une bouture malade contamine toute la parcelle.',
+        bullets: [
+          'Plantez 2 à 3 boutures par mètre linéaire, à plat ou légèrement inclinées, 2 nœuds enterrés.',
+          'Dose : {{seed}} kg de boutures par hectare.',
+          'Plantez en début de saison des pluies, sur sol humide mais non détrempé.',
+          'Ne prélevez jamais de boutures sur une parcelle attaquée par le charançon.',
+        ],
+      },
+      {
+        id: 'fertilisation',
+        title: 'Fertilisation : peu d’azote, beaucoup de potassium',
+        body:
+          'Trop d’azote donne de longues lianes et peu de tubercules. Ce sont le potassium et le phosphore qui remplissent les racines.',
+        bullets: [
+          'Fond : {{npk}} kg de NPK par hectare, incorporé dans la butte au moment de la plantation.',
+          'Couverture : {{urea}} kg d’urée par hectare maximum, un mois après plantation.',
+          'Sur sol carencé, apportez du potassium (sulfate de potasse) pour le calibre et la conservation.',
+          'Pas de fumier frais au contact des boutures : il brûle les jeunes racines.',
+        ],
+      },
+      {
+        id: 'entretien',
+        title: 'Buttage, désherbage et charançon',
+        body:
+          'Le buttage est l’opération clé : il donne de la place aux racines et protège les tubercules de la lumière, qui les rend amers. Le charançon, lui, se combat par la rotation et les boutures saines.',
+        bullets: [
+          'Sarclez à 2–3 semaines, puis buttez à 6–8 semaines en ramenant la terre sur la ligne.',
+          'Ne blessez pas les racines au sarclage : chaque blessure attire le charançon.',
+          'Charançon : rotation d’au moins deux ans, boutures saines, récolte sans laisser de tubercules oubliés.',
+          'Évitez de laisser la parcelle en friche après récolte : les repousses abritent les ravageurs.',
+        ],
+      },
+      {
+        id: 'recolte',
+        title: 'Récolte et conservation',
+        body:
+          'Récoltez 3,5 à 4 mois après plantation, quand les feuilles jaunissent. Un tubercule trop jeune se conserve mal ; trop vieux, il devient fibreux et éclate en terre.',
+        bullets: [
+          'Arrachez à la houe, en commençant par le bord de la butte pour ne pas blesser les tubercules.',
+          'Laissez sécher 5 à 7 jours à l’ombre pour cicatriser la peau avant stockage.',
+          'Stockez en couche mince, ventilé, à l’abri du soleil et de l’humidité.',
+          'Vendez d’abord les tubercules blessés : ils ne se conservent pas plus de deux semaines.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Quand planter la patate douce ?',
+        a: 'En début de saison des pluies, dès que le sol est humide, pour une récolte 3,5 à 4 mois plus tard.',
+      },
+      {
+        q: 'Quel rendement pour la patate douce à l’hectare ?',
+        a: 'Le rendement de référence EaseTask est de 12 t/ha avec boutures saines et buttage. Sans buttage, il descend souvent à 5–7 t/ha.',
+      },
+      {
+        q: 'Comment lutter contre le charançon de la patate douce ?',
+        a: 'Rotation de deux ans minimum, boutures saines prélevées hors parcelle infestée, buttage et arrachage complet : laisser des tubercules en terre entretient le cycle.',
+      },
+    ],
+  },
+  {
+    key: 'soja',
+    title: 'Soja',
+    headline: 'Guide de culture du soja',
+    intro:
+      'Le soja ouvre la porte des marchés de transformation : huile, tourteau, alimentation animale. À condition d’inoculer la semence, de semer à la bonne profondeur et d’éviter les excès d’azote.',
+    readMinutes: 6,
+    sections: [
+      {
+        id: 'sol',
+        title: 'Sol et parcelle',
+        body:
+          'Le soja préfère un sol limoneux profond, bien drainé, avec un pH de 6 à 6,8. Il redoute les sols engorgés et les croûtes de battance qui empêchent la levée.',
+        bullets: [
+          'Évitez les parcelles tassées ou labourées humides : les racines s’étouffent.',
+          'Une rotation avec une céréale limite les maladies du sol.',
+          'Sur sol acide (pH sous 5,5), un chaulage améliore la nodulation.',
+          'Choisissez une variété adaptée à votre zone : les cycles vont de 90 à 110 jours.',
+        ],
+      },
+      {
+        id: 'semis',
+        title: 'Semis, profondeur et inoculation',
+        body:
+          'Deux erreurs font échouer un soja : semer trop profond et oublier l’inoculant. La graine doit rester au contact d’un sol humide, mais jamais enterrée à plus de 4 cm.',
+        bullets: [
+          'Écartement 50 cm entre lignes × 10 cm sur la ligne, 2 grains par poquet.',
+          'Profondeur 3–4 cm maximum, sur sol bien ressuyé.',
+          'Dose de semence : {{seed}} kg/ha.',
+          'Inoculez la semence avec un rhizobium adapté, à l’ombre et juste avant le semis.',
+        ],
+      },
+      {
+        id: 'fertilisation',
+        title: 'Fertilisation',
+        body:
+          'Bien inoculé, le soja fixe son azote. Apporter de l’urée revient à payer pour empêcher la nodulation. Le phosphore et le potassium restent indispensables.',
+        bullets: [
+          'Fond : {{npk}} kg de NPK par hectare, en bande au semis.',
+          'Pas d’urée : l’azote du sol suffit si l’inoculation a réussi.',
+          'Sur sol carencé, un complément de potasse améliore le remplissage des gousses.',
+          'Le soja laisse de l’azote pour la céréale suivante : comptez-le dans votre rotation.',
+        ],
+      },
+      {
+        id: 'entretien',
+        title: 'Adventices et ravageurs',
+        body:
+          'Le soja est lent à couvrir le sol : les 30 premiers jours décident du rendement. Ensuite, surveillez la punaise verte, qui pique les gousses en formation.',
+        bullets: [
+          'Sarclez à 15 et 30 jours, avant que les adventices ne dépassent les plants.',
+          'Punaise verte et chenilles : surveillez à la floraison et à la formation des gousses.',
+          'Évitez l’irrigation excessive : l’excès d’eau fait pourrir les racines et favorise la pourriture des gousses.',
+          'Ne travaillez pas la parcelle avec des outils contaminés d’une autre parcelle de soja.',
+        ],
+      },
+      {
+        id: 'recolte',
+        title: 'Récolte et battage',
+        body:
+          'Récoltez dès que les gousses brunissent et que les grains résistent sous l’ongle. Trop attendre, les gousses éclatent et le grain se perd au champ.',
+        bullets: [
+          'Coupez les plants tôt le matin, quand la rosée limite l’éclatement des gousses.',
+          'Battez sur bâche, doucement : un battage violent casse les grains et fait baisser le prix.',
+          'Séchez jusqu’à 12–13 % d’humidité avant stockage.',
+          'Stockez en sacs propres, à l’abri de l’humidité, en surveillant les insectes.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Faut-il de l’engrais azoté pour le soja ?',
+        a: 'Non, si la semence a été inoculée avec un rhizobium. L’urée est inutile et peut réduire la nodulation ; ce sont le phosphore et le potassium qui comptent.',
+      },
+      {
+        q: 'Pourquoi mon soja lève-t-il mal ?',
+        a: 'Le plus souvent : semis trop profond (plus de 4 cm), sol croûté ou semence non inoculée. Semez à 3–4 cm sur sol ressuyé.',
+      },
+      {
+        q: 'Quel rendement pour le soja à l’hectare ?',
+        a: 'Le rendement de référence EaseTask est de 1,5 t/ha, avec inoculation, semis en lignes et deux sarclages.',
+      },
+    ],
+  },
+  {
+    key: 'bissap',
+    title: 'Bissap',
+    headline: 'Guide de culture du bissap (oseille de Guinée)',
+    intro:
+      'Le bissap se vend séché, en calices rouges, à un prix qui justifie une culture soignée. Le secret tient en deux points : récolter les calices jeunes et les sécher à l’ombre pour garder la couleur.',
+    readMinutes: 5,
+    sections: [
+      {
+        id: 'sol',
+        title: 'Parcelle et sol',
+        body:
+          'Le bissap aime les sols profonds, bien drainés, avec un pH de 5,5 à 7,5. Il supporte la chaleur mais pas l’excès d’eau, qui fait pourrir le collet.',
+        bullets: [
+          'Évitez les bas-fonds : le bissap y meurt en quelques jours de pluie continue.',
+          'Un labour léger suffit : la plante a un système racinaire pivotant.',
+          'Prévoyez de l’espace : un bissap bien conduit atteint 2 m de haut.',
+          'Éloignez-le des parcelles traitées récemment : les calices se récoltent souvent à la main.',
+        ],
+      },
+      {
+        id: 'semis',
+        title: 'Semis et densité',
+        body:
+          'Semez directement après les premières pluies utiles, en poquets de 2 à 3 graines. Le bissap lève vite quand le sol est chaud ; un semis trop dense donne des plants grêles et peu de calices.',
+        bullets: [
+          'Écartement 80 cm entre lignes × 50 cm sur la ligne.',
+          'Dose de semence : {{seed}} kg/ha.',
+          'Profondeur 2–3 cm, sur sol humide.',
+          'Démarier à 15 jours pour garder un plant vigoureux par poquet.',
+        ],
+      },
+      {
+        id: 'fertilisation',
+        title: 'Fertilisation',
+        body:
+          'Le bissap ne doit pas pousser en feuilles : un excès d’azote retarde la floraison et donne peu de calices. Un fond modéré et une petite couverture suffisent.',
+        bullets: [
+          'Fond : {{npk}} kg de NPK par hectare, au semis.',
+          'Couverture : {{urea}} kg d’urée par hectare maximum, au démarrage.',
+          'Apportez du potassium si les calices restent petits.',
+          'Un peu de fumier composté améliore la couleur et la taille des calices.',
+        ],
+      },
+      {
+        id: 'entretien',
+        title: 'Entretien et ravageurs',
+        body:
+          'Le bissap est rustique : deux sarclages et une surveillance des pucerons suffisent dans la plupart des cas. L’oïdium apparaît en fin de saison humide.',
+        bullets: [
+          'Sarclez à 3 et 6 semaines, puis laissez la plante couvrir le sol.',
+          'Pucerons : surveillez les jeunes pousses et les boutons floraux.',
+          'Oïdium (poudre blanche sur les feuilles) : aérez, évitez l’arrosage sur le feuillage.',
+          'Ne récoltez pas les calices mouillés : ils noircissent au séchage.',
+        ],
+      },
+      {
+        id: 'recolte',
+        title: 'Récolte et séchage',
+        body:
+          'Récoltez les calices charnus 3 à 4 semaines après la floraison, quand ils sont rouges et fermes, avant que la capsule ne durcisse. La récolte s’échelonne sur plusieurs semaines.',
+        bullets: [
+          'Détachez le calice autour de la capsule, sans arracher la tige.',
+          'Séchez à l’ombre, en couche mince, sur claies : le soleil direct brunit le produit.',
+          'Comptez 4 à 5 kg de calices frais pour 1 kg sec.',
+          'Stockez en sacs propres, à l’abri de l’humidité, loin des épices fortes.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Quand semer le bissap ?',
+        a: 'Après les premières pluies utiles, en juin-juillet, pour récolter les calices à partir de septembre.',
+      },
+      {
+        q: 'Pourquoi mes calices de bissap sont-ils bruns ?',
+        a: 'Le plus souvent un séchage au soleil direct ou une récolte trop tardive. Séchez à l’ombre, en couche mince, dès que les calices sont fermes.',
+      },
+      {
+        q: 'Quel rendement pour le bissap à l’hectare ?',
+        a: 'Le rendement de référence EaseTask est de 0,6 t/ha de calices secs, soit environ 3 t de calices frais.',
+      },
+    ],
+  },
 ]

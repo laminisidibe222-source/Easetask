@@ -32,7 +32,7 @@ const drawerLinkClass = ({ isActive }: { isActive: boolean }) =>
 const GUEST_SECTIONS = [
   { to: '/#fonctionnalites', label: 'Fonctionnalités', icon: Sparkles },
   { to: '/#fonctionnement', label: 'Comment ça marche', icon: CalendarDays },
-  { to: '/#cultures', label: 'Cultures', icon: Sprout },
+  { to: '/cultures', label: 'Cultures', icon: Sprout },
   { to: '/guides', label: 'Guides', icon: Sparkles },
 ]
 

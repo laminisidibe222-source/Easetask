@@ -38,7 +38,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/#cultures" className="hover:text-brand-700">
+              <Link to="/cultures" className="hover:text-brand-700">
                 Cultures couvertes
               </Link>
             </li>
