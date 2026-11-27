@@ -10,6 +10,7 @@ import {
   Droplets,
   Info,
   Loader2,
+  Search,
   Sprout,
   Users,
   Wallet,
@@ -77,6 +78,7 @@ export function NewPlan() {
   const [previewLoading, setPreviewLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [cropQuery, setCropQuery] = useState('')
 
   useEffect(() => {
     let active = true
@@ -95,6 +97,12 @@ export function NewPlan() {
     () => crops.find((crop) => crop.key === form.crop),
     [crops, form.crop],
   )
+
+  const shownCrops = useMemo(() => {
+    const q = cropQuery.trim().toLowerCase()
+    if (!q) return crops
+    return crops.filter((crop) => crop.label.toLowerCase().includes(q))
+  }, [crops, cropQuery])
 
   const toInput = () => ({
     name: form.name.trim(),
@@ -269,8 +277,20 @@ export function NewPlan() {
                     Choisissez la culture principale de la parcelle.
                   </p>
 
-                  <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {crops.map((crop) => {
+                  <div className="relative mt-4">
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-400" />
+                    <input
+                      type="search"
+                      value={cropQuery}
+                      onChange={(event) => setCropQuery(event.target.value)}
+                      placeholder={`Rechercher parmi ${crops.length} cultures`}
+                      aria-label="Rechercher une culture"
+                      className="w-full rounded-2xl border border-sand-200 bg-white py-2.5 pl-10 pr-3 text-sm text-ink-900 outline-none transition placeholder:text-ink-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15"
+                    />
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {shownCrops.map((crop) => {
                       const active = form.crop === crop.key
                       return (
                         <button
@@ -296,6 +316,12 @@ export function NewPlan() {
                       )
                     })}
                   </div>
+
+                  {cropQuery.trim() && shownCrops.length === 0 && (
+                    <p className="mt-3 rounded-xl bg-sand-50 px-3.5 py-3 text-sm text-ink-600">
+                      Aucune culture ne correspond à « {cropQuery.trim()} ». Essayez un autre nom.
+                    </p>
+                  )}
 
                   {selectedCrop && (
                     <div className="mt-3 flex flex-wrap gap-2 rounded-xl bg-sand-50 px-3 py-2.5 text-[0.7rem] text-ink-600">

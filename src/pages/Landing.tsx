@@ -347,7 +347,7 @@ export function Landing() {
             Survolez la galerie : chaque culture est posée à une profondeur différente et la scène
             s’incline avec votre pointeur.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 px-5 pb-12">
             <PlantGallery crops={crops} />
           </div>
         </section>

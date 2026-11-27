@@ -4,7 +4,7 @@ import { CropThumb } from '../CropThumb'
 type Crop = { key: string; label: string; cycleDays?: number }
 
 /**
- * Depth-stacked gallery of the 12 crops. The plane tilts with the pointer and
+ * Depth-stacked gallery of the whole crop catalogue. The plane tilts with the pointer and
  * every card floats on its own rhythm at a different depth, so the section has
  * real 3D parallax without a WebGL canvas.
  */
