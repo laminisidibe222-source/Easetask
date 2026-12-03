@@ -29,3 +29,23 @@ CREATE TABLE IF NOT EXISTS plans (
 
 CREATE INDEX IF NOT EXISTS plans_user_created_idx
   ON plans (user_id, created_at DESC);
+
+-- ── Récupération de mot de passe (ajouts additifs) ─────────────────
+-- `password_changed_at` date le dernier changement : un JWT émis avant est
+-- refusé (claim `pca`), donc un mot de passe volé ne survit pas au reset.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS password_changed_at timestamptz NOT NULL DEFAULT now();
+
+-- Jetons opaques à usage unique. Seul le SHA-256 est stocké : une fuite de la
+-- table ne permet pas de reconstruire un lien.
+CREATE TABLE IF NOT EXISTS auth_tokens (
+  id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id    uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  type       text NOT NULL,
+  token_hash text NOT NULL UNIQUE,
+  expires_at timestamptz NOT NULL,
+  used_at    timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS auth_tokens_user_idx
+  ON auth_tokens (user_id, type, created_at DESC);

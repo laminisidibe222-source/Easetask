@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken'
 import type { NextFunction, Request, Response } from 'express'
-import { store } from './store.js'
+import { passwordStamp, store } from './store.js'
 
 export const COOKIE_NAME = 'easetask_session'
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000
@@ -19,7 +19,8 @@ const secret = () =>
   process.env.JWT_SECRET?.trim() || 'easetask-dev-secret-change-me-in-production'
 
 export function signSession(user: SessionUser): string {
-  return jwt.sign({ name: user.name, email: user.email }, secret(), {
+  // `pca` = date (ms) du changement de mot de passe au moment de l'émission.
+  return jwt.sign({ name: user.name, email: user.email, pca: Date.now() }, secret(), {
     subject: user.id,
     expiresIn: '7d',
   })
@@ -54,7 +55,11 @@ export async function attachUser(req: AuthedRequest, _res: Response, next: NextF
     const payload = jwt.verify(token, secret()) as jwt.JwtPayload
     if (!payload.sub) return next()
     const user = await store.findUserById(payload.sub)
-    if (user) req.user = { id: user.id, name: user.name, email: user.email }
+    if (!user) return next()
+    // Un mot de passe réinitialisé périme tous les jetons émis avant : un cookie
+    // volé ne survit pas au changement.
+    if (typeof payload.pca !== 'number' || payload.pca < passwordStamp(user)) return next()
+    req.user = { id: user.id, name: user.name, email: user.email }
   } catch {
     // token invalide ou expiré : on continue en anonyme
   }

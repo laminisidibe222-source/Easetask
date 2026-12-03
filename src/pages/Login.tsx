@@ -45,6 +45,12 @@ export function Login() {
               Créer un compte
             </Link>
           </p>
+          <p className="mt-2">
+            Mot de passe oublié ?{' '}
+            <Link to="/mot-de-passe-oublie" className="link">
+              Recevoir un lien
+            </Link>
+          </p>
           <Link
             to="/connexion?demo=1"
             className="mt-3 inline-flex min-h-9 items-center justify-center rounded-full border border-sand-200 px-4 text-[0.78rem] font-semibold text-brand-700 transition hover:bg-brand-50"

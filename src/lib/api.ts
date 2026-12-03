@@ -57,6 +57,16 @@ export const api = {
       body: JSON.stringify({ name, email, password }),
     }),
   logout: () => request<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
+  forgotPassword: (email: string) =>
+    request<{ ok: boolean; devLink?: string }>('/api/auth/reset', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    }),
+  resetPassword: (token: string, password: string) =>
+    request<{ user: User; mode: DbMode }>('/api/auth/update-password', {
+      method: 'POST',
+      body: JSON.stringify({ token, password }),
+    }),
 
   plans: () => request<{ plans: PlanWithSummary[] }>('/api/plans'),
   plan: (id: string) => request<{ plan: PlanRow; computed: ComputedPlan }>(`/api/plans/${id}`),

@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import bcrypt from 'bcryptjs'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -10,6 +10,7 @@ export interface UserRow {
   name: string
   email: string
   password_hash: string
+  password_changed_at?: string
   created_at: string
 }
 
@@ -39,9 +40,19 @@ let mode: 'neon' | 'memory' = 'memory'
 
 export const dbMode = (): 'neon' | 'memory' => mode
 
+interface AuthTokenRow {
+  user_id: string
+  type: string
+  token_hash: string
+  expires_at: string
+  used_at: string | null
+  created_at: string
+}
+
 const memory = {
   users: [] as UserRow[],
   plans: [] as PlanRow[],
+  tokens: [] as AuthTokenRow[],
 }
 
 const todayIso = () => new Date().toISOString().slice(0, 10)
@@ -140,6 +151,21 @@ function normalizePlan(row: Record<string, unknown>): PlanRow {
   }
 }
 
+// ── Jetons à usage unique (réinitialisation, lien magique) ──────
+const AUTH_TOKEN_TTL_MS: Record<string, number> = {
+  magic: 15 * 60 * 1000,
+  reset: 60 * 60 * 1000,
+}
+
+export const generateOpaqueToken = (): string => randomBytes(32).toString('hex')
+
+export const hashOpaqueToken = (token: string): string =>
+  createHash('sha256').update(token).digest('hex')
+
+/** Horodatage du dernier changement de mot de passe (ms) — invalide les vieux JWT. */
+export const passwordStamp = (user: UserRow | null): number =>
+  new Date(user?.password_changed_at || 0).getTime()
+
 export async function initDb(): Promise<void> {
   const url = process.env.DATABASE_URL?.trim()
   if (!url) {
@@ -205,7 +231,7 @@ export const store = {
   async findUserByEmail(email: string): Promise<UserRow | null> {
     if (mode === 'neon' && sql) {
       const rows = (await sql`
-        SELECT id, name, email, password_hash, created_at
+        SELECT id, name, email, password_hash, password_changed_at, created_at
         FROM users WHERE lower(email) = ${email.toLowerCase()} LIMIT 1
       `) as unknown as UserRow[]
       return rows[0] ?? null
@@ -216,11 +242,96 @@ export const store = {
   async findUserById(id: string): Promise<UserRow | null> {
     if (mode === 'neon' && sql) {
       const rows = (await sql`
-        SELECT id, name, email, password_hash, created_at FROM users WHERE id = ${id} LIMIT 1
+        SELECT id, name, email, password_hash, password_changed_at, created_at
+        FROM users WHERE id = ${id} LIMIT 1
       `) as unknown as UserRow[]
       return rows[0] ?? null
     }
     return memory.users.find((user) => user.id === id) ?? null
+  },
+
+  /** Crée un jeton opaque à usage unique ; seul son SHA-256 est stocké. */
+  async createAuthToken(userId: string, type: string): Promise<{ token: string; expiresAt: string }> {
+    const token = generateOpaqueToken()
+    const expiresAt = new Date(Date.now() + (AUTH_TOKEN_TTL_MS[type] ?? AUTH_TOKEN_TTL_MS.reset)).toISOString()
+    const tokenHash = hashOpaqueToken(token)
+    if (mode === 'neon' && sql) {
+      await sql`
+        INSERT INTO auth_tokens (user_id, type, token_hash, expires_at)
+        VALUES (${userId}, ${type}, ${tokenHash}, ${expiresAt})
+      `
+    } else {
+      memory.tokens.push({
+        user_id: userId,
+        type,
+        token_hash: tokenHash,
+        expires_at: expiresAt,
+        used_at: null,
+        created_at: new Date().toISOString(),
+      })
+    }
+    return { token, expiresAt }
+  },
+
+  /** Consomme un jeton : renvoie l'utilisateur propriétaire, ou null s'il est mort/rejoué. */
+  async consumeAuthToken(token: string, type: string): Promise<string | null> {
+    const tokenHash = hashOpaqueToken(token)
+    if (mode === 'neon' && sql) {
+      const rows = (await sql`
+        UPDATE auth_tokens
+           SET used_at = now()
+         WHERE token_hash = ${tokenHash}
+           AND type = ${type}
+           AND used_at IS NULL
+           AND expires_at > now()
+        RETURNING user_id
+      `) as unknown as { user_id: string }[]
+      return rows[0]?.user_id ?? null
+    }
+    const row = memory.tokens.find(
+      (t) =>
+        t.token_hash === tokenHash &&
+        t.type === type &&
+        !t.used_at &&
+        new Date(t.expires_at).getTime() > Date.now(),
+    )
+    if (!row) return null
+    row.used_at = new Date().toISOString()
+    return row.user_id
+  },
+
+  /** Combien de jetons de reset dans la minute et sur 24 h (garde-fou anti-spam). */
+  async resetThrottle(userId: string): Promise<{ minute: number; day: number }> {
+    if (mode === 'neon' && sql) {
+      const rows = (await sql`
+        SELECT
+          count(*) FILTER (WHERE created_at > now() - interval '60 seconds')::int AS minute,
+          count(*) FILTER (WHERE created_at > now() - interval '24 hours')::int AS day
+        FROM auth_tokens WHERE user_id = ${userId} AND type = 'reset'
+      `) as unknown as { minute: number; day: number }[]
+      return { minute: Number(rows[0]?.minute ?? 0), day: Number(rows[0]?.day ?? 0) }
+    }
+    const mine = memory.tokens.filter((t) => t.user_id === userId && t.type === 'reset')
+    const now = Date.now()
+    return {
+      minute: mine.filter((t) => now - new Date(t.created_at).getTime() < 60_000).length,
+      day: mine.filter((t) => now - new Date(t.created_at).getTime() < 86_400_000).length,
+    }
+  },
+
+  /** Change le mot de passe et périme toutes les sessions ouvertes avant. */
+  async updatePassword(userId: string, passwordHash: string): Promise<void> {
+    if (mode === 'neon' && sql) {
+      await sql`
+        UPDATE users SET password_hash = ${passwordHash}, password_changed_at = now()
+         WHERE id = ${userId}
+      `
+      return
+    }
+    const user = memory.users.find((u) => u.id === userId)
+    if (!user) return
+    user.password_hash = passwordHash
+    user.password_changed_at = new Date().toISOString()
   },
 
   async listPlans(userId: string): Promise<PlanRow[]> {

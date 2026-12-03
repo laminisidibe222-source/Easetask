@@ -3,6 +3,8 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { Landing } from './pages/Landing'
 import { Login } from './pages/Login'
 import { Register } from './pages/Register'
+import { Forgot } from './pages/Forgot'
+import { Reset } from './pages/Reset'
 import { Dashboard } from './pages/Dashboard'
 import { NewPlan } from './pages/NewPlan'
 import { PlanDetail } from './pages/PlanDetail'
@@ -124,6 +126,8 @@ export default function App() {
             </GuestRoute>
           }
         />
+        <Route path="/mot-de-passe-oublie" element={<Forgot />} />
+        <Route path="/update-password" element={<Reset />} />
         <Route
           path="/app"
           element={
