@@ -31,3 +31,10 @@ dist-ssr
 .vercel
 .env*
 !.env.example
+
+# QA scratch files (screenshots, probe scripts, session tokens)
+_*.mjs
+_*.cjs
+_*.png
+_tok.txt
+_tokens.txt
