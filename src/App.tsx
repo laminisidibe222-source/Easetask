@@ -15,6 +15,7 @@ import { CropGuide } from './pages/CropGuide'
 import { GuidesIndex } from './pages/GuidesIndex'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { GuestRoute } from './components/AuthGates'
+import { MobileTabBar } from './components/app/MobileTabBar'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -96,11 +97,24 @@ function PageMeta() {
   return null
 }
 
+/**
+ * La barre ne doit apparaître que dans l'espace connecté. Elle est montée ici,
+ * hors des routes, pour rester en place d'une page à l'autre.
+ */
+function AccountTabBar() {
+  const { pathname } = useLocation()
+  if (!pathname.startsWith('/app')) return null
+  return <MobileTabBar />
+}
+
 export default function App() {
   return (
     <>
       <ScrollToTop />
       <PageMeta />
+      {/* Barre d'onglets mobile — montée une seule fois pour tout l'espace
+          connecté, afin qu'elle ne disparaisse jamais pendant une navigation. */}
+      <AccountTabBar />
       <Routes>
         <Route
           path="/"
