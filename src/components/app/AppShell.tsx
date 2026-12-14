@@ -107,7 +107,7 @@ export function AppShell({
             <Logo compact />
           </header>
 
-          <main className="flex-1 px-4 pb-32 pt-4 sm:px-6 sm:pt-6 lg:pb-10">{header}{children}</main>
+          <main className="flex-1 px-4 pb-40 pt-4 sm:px-6 sm:pt-6 lg:pb-10">{header}{children}</main>
         </div>
       </div>
     </div>
