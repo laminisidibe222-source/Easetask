@@ -316,6 +316,17 @@
   }
 }
 
+/* iOS Safari zooms the whole page as soon as a field smaller than 16px gets
+   focus (the "screen jumps" effect while typing). Forcing 16px on touch and
+   small screens keeps the viewport still — the other fields keep text-sm. */
+@media (pointer: coarse), (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;
